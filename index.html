@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education & Jobs Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="light"] {
+    --color-bg: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-header: #2d3748;
+    --color-section: #3a9bd5;
+    --color-section-text: #ffffff;
+    --color-text: #2d3748;
+    --color-text-muted: #666;
+    --color-border: #e2e8f0;
+    --color-btn: #3a9bd5;
+    --color-btn-hover: #2b82bd;
+    --color-btn-active: #1e6ea3;
+    --radius-md: 0.5rem;
+    --radius-full: 9999px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+    --transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-theme="dark"] {
+    --color-bg: #171923;
+    --color-surface: #1a202c;
+    --color-header: #1a202c;
+    --color-section: #2b6cb0;
+    --color-text: #e2e8f0;
+    --color-text-muted: #a0aec0;
+    --color-border: #2d3748;
+    --color-btn: #4299e1;
+    --color-btn-hover: #3182ce;
+    --color-btn-active: #2b6cb0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: 24px 16px;
+    min-height: 100dvh;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .page-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .theme-toggle {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    box-shadow: var(--shadow-sm);
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+  }
+  .theme-toggle:hover { color: var(--color-text); background: var(--color-border); }
+
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .vocab-table thead th {
+    background: var(--color-header);
+    color: #fff;
+    padding: 13px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vocab-table thead th.audio-col {
+    text-align: center;
+    width: 100px;
+  }
+
+  .section-row td {
+    background: var(--color-section);
+    color: var(--color-section-text);
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vocab-table tbody tr:not(.section-row) {
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition);
+  }
+  .vocab-table tbody tr:not(.section-row):last-child {
+    border-bottom: none;
+  }
+  .vocab-table tbody tr:not(.section-row):hover {
+    background: color-mix(in oklab, var(--color-section) 5%, var(--color-surface));
+  }
+
+  .vocab-table tbody td {
+    padding: 11px 18px;
+    vertical-align: middle;
+  }
+
+  .english-col { width: 42%; font-weight: 400; color: var(--color-text); }
+  .audio-cell  { width: 100px; text-align: center; }
+  .spanish-col { width: 42%; color: var(--color-text-muted); }
+
+  /* Audio play button */
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-full);
+    background: var(--color-btn);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(58,155,213,0.4);
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .play-btn:hover {
+    background: var(--color-btn-hover);
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(58,155,213,0.5);
+  }
+  .play-btn:active {
+    background: var(--color-btn-active);
+    transform: scale(0.96);
+  }
+  .play-btn.playing {
+    background: #e53e3e;
+    box-shadow: 0 2px 8px rgba(229,62,62,0.45);
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 2px 8px rgba(229,62,62,0.45); }
+    50% { box-shadow: 0 2px 18px rgba(229,62,62,0.7); }
+  }
+
+  /* SVG icons inside button */
+  .play-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* Speaking indicator dot (replaces icon during speech) */
+  .speaking-dots {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .speaking-dots span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: bounce 0.6s ease-in-out infinite;
+  }
+  .speaking-dots span:nth-child(2) { animation-delay: 0.1s; }
+  .speaking-dots span:nth-child(3) { animation-delay: 0.2s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="top-bar">
+    <h1 class="page-title">📚 English Vocabulary</h1>
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+
+  <table class="vocab-table">
+    <thead>
+      <tr>
+        <th class="english-col">ENGLISH</th>
+        <th class="audio-col">AUDIO</th>
+        <th class="spanish-col">ESPAÑOL</th>
+      </tr>
+    </thead>
+    <tbody id="vocab-body">
+    </tbody>
+  </table>
+</div>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────────────────
+const data = [
+  { section: "EDUCATION" },
+  { en: "Nursery school",              es: "Guardería" },
+  { en: "Kindergarten",                es: "Jardín de la infancia" },
+  { en: "Primary school",              es: "Colegio / escuela" },
+  { en: "High school",                 es: "Instituto" },
+  { en: "Technical college",           es: "Escuela técnica" },
+  { en: "University",                  es: "Universidad" },
+  { en: "State school",                es: "Colegio público" },
+  { en: "Private school",              es: "Colegio privado" },
+  { en: "Boarding school",             es: "Internado" },
+  { en: "Faculty",                     es: "Facultad" },
+  { en: "Private lessons",             es: "Clases particulares" },
+  { en: "Term",                        es: "Trimestre" },
+  { en: "Degree",                      es: "Grado universitario" },
+  { en: "Course",                      es: "Curso" },
+  { en: "To have a degree in",         es: "Ser licenciado en" },
+  { en: "End of degree project",       es: "TFG" },
+  { en: "A thesis",                    es: "Una tesis" },
+  { en: "A doctorate / PhD",           es: "Un doctorado" },
+  { en: "A master's degree",           es: "Un máster" },
+
+  { section: "PEOPLE" },
+  { en: "Pupil",                       es: "Alumno" },
+  { en: "Headteacher / Principal",     es: "Director/a" },
+  { en: "Teacher",                     es: "Profesor/a" },
+  { en: "Primary school teacher",      es: "Profesor/a de primaria (maestro/a)" },
+  { en: "Classmate",                   es: "Compañero/a de clase" },
+  { en: "Professor",                   es: "Un profesor universitario" },
+
+  { section: "PLACES & THINGS" },
+  { en: "Staffroom",                   es: "Sala de profesores" },
+  { en: "Library",                     es: "Biblioteca" },
+  { en: "Playground",                  es: "Patio" },
+  { en: "Auditorium / school hall",    es: "Salón de actos" },
+  { en: "Desk",                        es: "Pupitre" },
+  { en: "Blackboard",                  es: "Pizarra" },
+  { en: "Chalk",                       es: "Tiza" },
+  { en: "School bag",                  es: "Mochila" },
+
+  { section: "PHRASES" },
+  { en: "To go to school / university", es: "Ir al colegio / Universidad" },
+  { en: "To study",                    es: "Estudiar" },
+  { en: "To learn",                    es: "Aprender" },
+  { en: "To do my homework",           es: "Hacer los deberes" },
+  { en: "To know",                     es: "Saber" },
+  { en: "To miss class / school",      es: "Faltar a clase" },
+
+  { section: "EXAMS" },
+  { en: "To sit / to take an exam",    es: "Presentarse / hacer un examen" },
+  { en: "To pass",                     es: "Aprobar" },
+  { en: "To fail",                     es: "Suspender" },
+  { en: "Marks / grades",              es: "Notas" },
+  { en: "Oral exam",                   es: "Examen oral" },
+  { en: "Written exam",                es: "Examen escrito" },
+  { en: "Multiple choice test",        es: "Examen tipo test" },
+  { en: "To revise",                   es: "Repasar" },
+  { en: "To repeat a year",            es: "Repetir curso" },
+
+  { section: "JOBS" },
+  { en: "Accountant",                  es: "Contable" },
+  { en: "Actor",                       es: "Actor" },
+  { en: "Actress",                     es: "Actriz" },
+  { en: "Architect",                   es: "Arquitecto" },
+  { en: "Astronaut",                   es: "Astronauta" },
+  { en: "Babysitter",                  es: "Niñero/a" },
+  { en: "Baker",                       es: "Panadero" },
+  { en: "Beekeeper",                   es: "Apicultor" },
+  { en: "Barber",                      es: "Barber / peluquero (de hombre)" },
+  { en: "Bookseller",                  es: "Librero" },
+  { en: "Bricklayer",                  es: "Albañil" },
+  { en: "Bus driver",                  es: "Chófer de autobús" },
+  { en: "Butcher",                     es: "Carnicero" },
+  { en: "Chemist",                     es: "Farmacéutico" },
+  { en: "Consultant",                  es: "Asesor" },
+  { en: "Cook",                        es: "Cocinero" },
+  { en: "Dentist",                     es: "Dentista" },
+  { en: "Doctor",                      es: "Médico" },
+  { en: "Electrician",                 es: "Electricista" },
+  { en: "Employee",                    es: "Empleado" },
+  { en: "Employer",                    es: "Encargado" },
+  { en: "Engineer",                    es: "Ingeniero" },
+  { en: "Farmer",                      es: "Agricultor" },
+  { en: "Fashion designer",            es: "Diseñador de moda" },
+  { en: "Firefighter",                 es: "Bombero" },
+  { en: "Fisherman",                   es: "Pescador" },
+  { en: "Gardener",                    es: "Jardinero" },
+  { en: "Graphic designer",            es: "Diseñador gráfico" },
+  { en: "Hairdresser",                 es: "Peluquero" },
+  { en: "Inspector",                   es: "Inspector" },
+  { en: "Journalist",                  es: "Periodista" },
+  { en: "Judge",                       es: "Juez" },
+  { en: "Lawyer",                      es: "Abogado" },
+  { en: "Librarian",                   es: "Bibliotecario" },
+  { en: "Lifeguard",                   es: "Socorrista" },
+  { en: "Mechanic",                    es: "Mecánico" },
+  { en: "Model",                       es: "Modelo" },
+  { en: "Nurse",                       es: "Enfermero" },
+  { en: "Photographer",                es: "Fotógrafo" },
+  { en: "Pilot",                       es: "Piloto" },
+  { en: "Plumber",                     es: "Fontanero" },
+  { en: "Police officer",              es: "Policía" },
+  { en: "Politician",                  es: "Político" },
+  { en: "Psychiatrist",                es: "Psiquiatra" },
+  { en: "Psychologist",                es: "Psicólogo" },
+  { en: "Receptionist",                es: "Recepcionista" },
+  { en: "Salesman",                    es: "Vendedor" },
+  { en: "Scientist",                   es: "Científico" },
+  { en: "Secretary",                   es: "Secretario" },
+  { en: "Security guard",              es: "Guardia de seguridad" },
+  { en: "Tourist guide",               es: "Guía turístico" },
+  { en: "Vet / veterinarian",          es: "Veterinario" },
+  { en: "Waiter",                      es: "Camarero" },
+  { en: "Waitress",                    es: "Camarera" },
+
+  { section: "WORK AND EMPLOYMENT" },
+  { en: "Job",                         es: "Trabajo / empleo (puesto)" },
+  { en: "Work",                        es: "Trabajo" },
+  { en: "Profession",                  es: "Profesión" },
+  { en: "Applicant",                   es: "Solicitante" },
+  { en: "Application form",            es: "Solicitud" },
+  { en: "Boss",                        es: "Jefe/a" },
+  { en: "Interview",                   es: "Entrevista" },
+  { en: "Vacancy",                     es: "Puesto vacante" },
+  { en: "Salary",                      es: "Salario / sueldo" },
+  { en: "Bonus",                       es: "Bonificación, plus, prima" },
+  { en: "Rise (BrE) / Raise (AmE)",    es: "Aumento (de sueldo)" },
+  { en: "Overtime",                    es: "Horas extra" },
+  { en: "Freelance",                   es: "Autónomo" },
+  { en: "Full-time job",               es: "Trabajo de jornada completa" },
+  { en: "Part-time job",               es: "Trabajo de media jornada" },
+  { en: "Shift work",                  es: "Trabajo por turnos" },
+  { en: "Team work",                   es: "Trabajo en equipo" },
+  { en: "Day shift",                   es: "Turno de día" },
+  { en: "Evening shift",               es: "Turno de tarde" },
+  { en: "Night shift",                 es: "Turno de noche" },
+  { en: "Unemployment benefit",        es: "Subsidio por desempleo" },
+  { en: "To be on the sick",           es: "Estar de baja" },
+  { en: "To apply for a job",          es: "Solicitar un trabajo" },
+  { en: "To hire somebody",            es: "Contratar a alguien" },
+  { en: "To earn",                     es: "Ganar (sueldo)" },
+  { en: "Fire somebody",               es: "Despedir a alguien (del trabajo)" },
+  { en: "To leave / quit a job",       es: "Dejar / renunciar a un trabajo" },
+  { en: "To resign",                   es: "Dimitir / renunciar" },
+  { en: "To be unemployed",            es: "Estar en el paro" },
+];
+
+// ─── Build Table ──────────────────────────────────────────────────────────────
+const PLAY_ICON = `<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>`;
+const STOP_ICON = `<div class="speaking-dots"><span></span><span></span><span></span></div>`;
+
+const tbody = document.getElementById('vocab-body');
+
+data.forEach((item, idx) => {
+  const tr = document.createElement('tr');
+
+  if (item.section) {
+    tr.className = 'section-row';
+    tr.innerHTML = `<td colspan="3">${item.section}</td>`;
+  } else {
+    const wordId = `word-${idx}`;
+    tr.innerHTML = `
+      <td class="english-col">${item.en}</td>
+      <td class="audio-cell">
+        <button class="play-btn" data-word="${item.en}" id="${wordId}" aria-label="Pronounce ${item.en}">
+          ${PLAY_ICON}
+        </button>
+      </td>
+      <td class="spanish-col">${item.es}</td>
+    `;
+  }
+
+  tbody.appendChild(tr);
+});
+
+// ─── Text-to-Speech ───────────────────────────────────────────────────────────
+let currentBtn = null;
+let currentUtterance = null;
+
+function stopSpeech() {
+  speechSynthesis.cancel();
+  if (currentBtn) {
+    currentBtn.classList.remove('playing');
+    currentBtn.innerHTML = PLAY_ICON;
+    currentBtn = null;
+  }
+}
+
+document.querySelectorAll('.play-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const word = btn.dataset.word;
+
+    // If this button is already playing, stop it
+    if (currentBtn === btn) {
+      stopSpeech();
+      return;
+    }
+
+    // Stop whatever is playing
+    stopSpeech();
+
+    // Start new utterance
+    const utter = new SpeechSynthesisUtterance(word);
+    utter.lang = 'en-GB';
+    utter.rate = 0.9;
+    utter.pitch = 1;
+
+    // Try to pick a good English voice
+    const voices = speechSynthesis.getVoices();
+    const enVoice = voices.find(v => v.lang.startsWith('en-GB')) ||
+                    voices.find(v => v.lang.startsWith('en-US')) ||
+                    voices.find(v => v.lang.startsWith('en'));
+    if (enVoice) utter.voice = enVoice;
+
+    utter.onstart = () => {
+      currentBtn = btn;
+      btn.classList.add('playing');
+      btn.innerHTML = STOP_ICON;
+    };
+
+    utter.onend = () => {
+      btn.classList.remove('playing');
+      btn.innerHTML = PLAY_ICON;
+      currentBtn = null;
+    };
+
+    utter.onerror = () => {
+      btn.classList.remove('playing');
+      btn.innerHTML = PLAY_ICON;
+      currentBtn = null;
+    };
+
+    currentUtterance = utter;
+    speechSynthesis.speak(utter);
+  });
+});
+
+// Load voices asynchronously
+speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+
+// ─── Dark Mode Toggle ─────────────────────────────────────────────────────────
+(function() {
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const html = document.documentElement;
+  let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  function applyTheme() {
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    toggle.innerHTML = dark
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <circle cx="12" cy="12" r="5"/>
+           <line x1="12" y1="1" x2="12" y2="3"/>
+           <line x1="12" y1="21" x2="12" y2="23"/>
+           <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+           <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+           <line x1="1" y1="12" x2="3" y2="12"/>
+           <line x1="21" y1="12" x2="23" y2="12"/>
+           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+         </svg>`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+         </svg>`;
+  }
+
+  applyTheme();
+  toggle.addEventListener('click', () => { dark = !dark; applyTheme(); });
+})();
+</script>
+</body>
+</html>
